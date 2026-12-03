@@ -84,8 +84,8 @@ const travel = Iterable.reduce<Position, Waypoint>(
   }),
 );
 
-const part1 = program.pipe(Effect.map(travel), Effect.map(Struct.get("totalDistance")));
-const part2 = program.pipe(
+export const part1 = program.pipe(Effect.map(travel), Effect.map(Struct.get("totalDistance")));
+export const part2 = program.pipe(
   Effect.map(
     Array.sortWith(
       (waypoint) =>

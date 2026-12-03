@@ -11,6 +11,7 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as String from "effect/String";
+import * as Struct from "effect/Struct";
 
 const inputFile = "./day/3/input.txt";
 
@@ -128,8 +129,12 @@ class Grid extends Schema.Class<Grid, { readonly brand: unique symbol }>("Grid")
   }
 }
 
-Grid.fromFile(inputFile).pipe(
-  Effect.map((grid) => ({ part1: grid.alignedTreeSquaresCount, part2: grid.treeSquaresCount })),
+const grid = Grid.fromFile(inputFile);
+
+export const part1 = grid.pipe(Effect.map(Struct.get("alignedTreeSquaresCount")));
+export const part2 = grid.pipe(Effect.map(Struct.get("treeSquaresCount")));
+
+Effect.all({ part1, part2 }).pipe(
   Effect.flatMap(Console.table),
   Effect.provide(NodeFileSystem.layer),
   NodeRuntime.runMain,

@@ -54,8 +54,8 @@ const solution = Effect.fn((order: Order.Order<Item>) =>
   ),
 );
 
-const part1 = solution(Order.mapInput(Order.Number, Struct.get("count")));
-const part2 = solution(Order.mapInput(Order.flip(Order.Number), Struct.get("count")));
+export const part1 = solution(Order.mapInput(Order.Number, Struct.get("count")));
+export const part2 = solution(Order.mapInput(Order.flip(Order.Number), Struct.get("count")));
 
 Effect.all({ part1, part2 }).pipe(
   Effect.flatMap(Console.table),
